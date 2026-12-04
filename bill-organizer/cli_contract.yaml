@@ -1,0 +1,21 @@
+version: 2
+id: bill-organizer
+priority: 50
+detect:
+  script_suffixes:
+    - "/bill_cli.py"
+    - "\\bill_cli.py"
+policy:
+  standalone_only: false
+  reject_message: >-
+    账单整理 skill：用 python <skill根>/bill_cli.py <子命令> 调用；
+    长任务 bill 后台跑，job --id 轮询终态（宿主回收分离子进程时加 --sync 1）。
+    本技能纯本地：无外部系统依赖、无凭据；店铺编码/名称是可选纯标签，
+    不做任何反查。clear_history 必须 --confirm yes（只清运行时记录，
+    输出目录文件一个不删）。
+resolve:
+  kind: passthrough
+job_exempt:
+  markers:
+    - bill_cli.py
+    - bill-organizer

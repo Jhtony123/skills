@@ -1,0 +1,16 @@
+# bill-organizer 运行依赖（随 skill 分发）
+#
+# 安装方式（Desktop Agent 用户）：让 AI 调 venv_install 安装到 sidecar 运行时，
+# 或先跑 python bill_cli.py env_status 查看缺什么再按提示安装。
+# 改依赖只改 core/envcheck.py DEPENDENCIES（SSOT），再同步本文件与 environment_checks.yaml。
+# 本技能纯本地账单整理：无外部系统依赖，不需要 任何外部系统驱动。
+
+# ---- 核心必需 ----
+pandas>=2.0
+numpy>=1.24
+openpyxl>=3.1          # Excel 读写兜底引擎
+
+# ---- 可选加速（全部有自动回落，不装不影响功能正确性）----
+xlsxwriter>=3.1        # Excel 写引擎首选；缺失回落 openpyxl
+pyarrow>=14.0          # 底稿 parquet 格式；缺失自动落 CSV（utf-8-sig，口径一致）
+python-calamine>=0.2   # 大簿秒级读；缺失回落 openpyxl 流式（分钟级）

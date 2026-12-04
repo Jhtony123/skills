@@ -1,0 +1,9 @@
+{
+  "platform": "akc",
+  "version": 1,
+  "rules": {
+    "biz_code": []
+  },
+  "updated_at": "2026-11-16 15:53:24",
+  "note": "客户专属：店铺ID→店铺映射用 biz_code 键 shop:{店铺ID}，值=店铺名称|店铺编码|品牌（upsert_rule 配置）"
+}

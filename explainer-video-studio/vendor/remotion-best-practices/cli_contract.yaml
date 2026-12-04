@@ -1,0 +1,11 @@
+version: 2
+id: remotion-best-practices
+priority: 50
+# 指令型技能：正文引导使用通用 npx remotion CLI（项目内依赖），
+# 本包不携带 vendor CLI，无固定入口，不做 argv 注入与 npm bootstrap。
+detect:
+  argv_prefixes:
+    - ["npx", "remotion"]
+    - ["npx", "create-video"]
+policy:
+  standalone_only: true

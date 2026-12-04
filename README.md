@@ -1,0 +1,36 @@
+# skills
+
+Desktop Agent 私有技能同步仓库（Jhtony123）。
+
+## 包含的技能
+
+| 技能 | 用途 |
+|---|---|
+| bill-organizer | 电商账单整理 CLI |
+| blender | Blender MCP + 无头 CLI 双通道 |
+| douyin-open-cli | 抖音开放平台 CLI |
+| explainer-video-studio | 讲解视频制作伞形技能 |
+| gmgn-cooking | GMGN meme coin 发行 |
+| image_edit | 多图图像编辑提示词 |
+| lyric_mv_threejs | three.js 歌词动画 MV |
+| recon-workbench | 电商财务月度对账工作台 |
+| video-prompt-pipeline | 多段连续视频提示词流水线 |
+
+> 含服务器/凭据的技能（aliyun-ecs-ops、chatmcp-prod-winrm、quarkclouddrive、h3yun-data-query、github_ops）**不在本仓库**，仅存本机。
+
+## 其他电脑同步方法
+
+```powershell
+# 首次：克隆到 Desktop Agent 的 skills/user 下（每个技能一个子目录）
+git clone https://github.com/Jhtony123/skills.git $env:TEMP\skills-sync
+Copy-Item $env:TEMP\skills-sync\* <DesktopAgent目录>\skills\user\ -Recurse -Force -Exclude README.md,.gitignore,.git
+
+# 日常更新
+cd $env:TEMP\skills-sync; git pull
+```
+
+或者直接把本仓库克隆为 `skills/user` 下的工作副本，用软链接/复制方式分发各技能目录。
+
+注意：
+- 文档中的本机路径（如 `D:\Blender\...`、`D:\DesktopAgent\...`）是原机器事实，新机器需按实际安装路径调整。
+- `__pycache__`、token、profile.json 等运行期文件已被 .gitignore 排除，新机器首次使用时自动重新生成。

@@ -1,0 +1,9 @@
+{
+  "platform": "vip",
+  "version": 1,
+  "rules": {
+    "biz_code": []
+  },
+  "updated_at": "2026-11-16 15:53:25",
+  "note": "客户专属：brand:{品牌名称}→简称、vshop:{品牌}→店铺名称|店铺编码、skubrand:{序号}:{前缀}→品牌（前缀带*表示次字符为字母/数字）"
+}

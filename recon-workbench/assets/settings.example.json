@@ -1,0 +1,4 @@
+{
+  "_说明": "设置模板：正式文件在 {运行时目录}/settings.json。推荐用命令写入（带绝对路径+可写校验）：python recon_cli.py save_settings --results_dir \"D:\\财务对账结果\"；空串=恢复默认。详见 SKILL.md 第五节。",
+  "results_dir": ""
+}

@@ -1,0 +1,25 @@
+# 运行期产物 / 缓存
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+node_modules/
+*.log
+*.db
+*.sqlite
+
+# 凭据与本机档案（永不入库）
+*token*.json
+*secret*
+*credential*
+profile.json
+.env
+*.pem
+*.key
+
+# 本机安装标记
+.douyin-open-cli-managed
+
+# 系统杂物
+.DS_Store
+Thumbs.db

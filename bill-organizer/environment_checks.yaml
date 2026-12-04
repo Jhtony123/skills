@@ -1,0 +1,39 @@
+# bill-organizer 运行环境检测声明（随技能分发）
+# 与 core/envcheck.py 的 DEPENDENCIES 保持同步。纯本地账单整理，无凭据依赖。
+checks:
+  - id: bill-pandas
+    label: pandas（账单整理核心数据处理）
+    kind: python_package
+    target: pandas
+    required: true
+    hint: 全部能力必需；缺失时账单整理/汇总不可用。venv_install 安装。
+  - id: bill-numpy
+    label: numpy（数值计算）
+    kind: python_package
+    target: numpy
+    required: true
+    hint: 全部能力必需（pandas 依赖，通常随 pandas 一并安装）。
+  - id: bill-openpyxl
+    label: openpyxl（Excel 读写引擎）
+    kind: python_package
+    target: openpyxl
+    required: true
+    hint: 全部能力必需；Excel 导出与汇总读簿的兜底引擎。
+  - id: bill-xlsxwriter
+    label: xlsxwriter（Excel 写引擎·可选加速）
+    kind: python_package
+    target: xlsxwriter
+    required: false
+    hint: 可选；缺失自动回落 openpyxl，功能不受影响。
+  - id: bill-pyarrow
+    label: pyarrow（parquet 底稿·可选）
+    kind: python_package
+    target: pyarrow
+    required: false
+    hint: 可选；缺失时底稿自动落 CSV（utf-8-sig），列序与金额口径完全一致。
+  - id: bill-calamine
+    label: python-calamine（大簿秒级读·可选加速）
+    kind: python_package
+    target: python-calamine
+    required: false
+    hint: 可选；大簿汇总秒级 vs openpyxl 分钟级；缺失自动回落。

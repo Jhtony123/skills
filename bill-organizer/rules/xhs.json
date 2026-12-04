@@ -1,0 +1,16 @@
+{
+  "platform": "xhs",
+  "version": 1,
+  "rules": {
+    "biz_code": [
+      {
+        "key": "component:运费实付/实退",
+        "value": "运费",
+        "note": "builtin-default（组件列→业务类别；键=原始列名；值=货款时并入货款行；停用/删除后回落代码兜底）",
+        "active": 1,
+        "updated_at": "2026-12-04 15:37:00"
+      }
+    ]
+  },
+  "updated_at": "2026-12-04 15:37:00"
+}

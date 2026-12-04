@@ -1,0 +1,11 @@
+version: 2
+id: explainer-video-studio
+priority: 50
+detect:
+  argv_prefixes:
+    - ["openmotion"]
+    - ["npx", "tsx"]
+policy:
+  standalone_only: true
+job_exempt:
+  markers: ["open-motion", "openmotion", "tsx"]

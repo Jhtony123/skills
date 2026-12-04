@@ -1,0 +1,22 @@
+version: 2
+id: recon-workbench
+priority: 50
+detect:
+  script_suffixes:
+    - "/recon_cli.py"
+    - "\\recon_cli.py"
+policy:
+  standalone_only: false
+  reject_message: >-
+    对账工作台 skill：用 python <skill根>/recon_cli.py <子命令> 调用；
+    长任务 bill/match/cost/writeback/chuanyun 后台跑，job --id 轮询终态。
+    凭据只走环境变量 RECON_ADB_* / RECON_H3_*（不进对话/代码）；chuanyun
+    --transport bridge 走 chatmcp 桥接（飞书扫码身份，免本地氚云密钥）；writeback/chuanyun
+    真实写外部系统必须显式 --dry_run 0 且先经用户确认；clear_history 必须
+    --confirm yes（只清运行时记录，输出目录文件一个不删）。
+resolve:
+  kind: passthrough
+job_exempt:
+  markers:
+    - recon_cli.py
+    - recon-workbench

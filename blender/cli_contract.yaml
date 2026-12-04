@@ -1,0 +1,13 @@
+version: 2
+id: blender-cli
+priority: 50
+detect:
+  argv_prefixes:
+    - ["blender"]
+policy:
+  standalone_only: true
+resolve:
+  kind: path
+  entry: D:\Blender\blender-5.3.0-windows-x64\blender.exe
+job_exempt:
+  markers: ["blender"]
