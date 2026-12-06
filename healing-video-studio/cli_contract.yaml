@@ -1,0 +1,13 @@
+version: 2
+id: healing-video-studio
+priority: 50
+detect:
+  argv_prefixes:
+    - ["python", "-m", "rh_cli"]
+policy:
+  standalone_only: true
+resolve:
+  kind: python_module
+  entry: rh_cli
+job_exempt:
+  markers: ["rh_cli"]
