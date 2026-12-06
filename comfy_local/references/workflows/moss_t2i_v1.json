@@ -1,0 +1,15 @@
+{
+  "1": {"class_type": "UNETLoader", "inputs": {"unet_name": "moss\\moss_image_sft_bf16.safetensors", "weight_dtype": "default"}, "_meta": {"title": "Load MOSS SFT UNET"}},
+  "2": {"class_type": "CLIPLoader", "inputs": {"clip_name": "moss\\Qwen3.5_9B_ultra_uncensored_heretic_int8_convrot_gptq_bf16norms.safetensors", "type": "moss_image"}, "_meta": {"title": "Load MOSS text encoder"}},
+  "3": {"class_type": "VAELoader", "inputs": {"vae_name": "moss\\flux2-vae.safetensors"}, "_meta": {"title": "Load MOSS VAE"}},
+  "4": {"class_type": "CLIPTextEncode", "inputs": {"clip": ["2", 0], "text": "A cozy watercolor storybook illustration: a chubby capybara wearing a red knitted scarf, holding a steaming cup of hot cocoa with both paws, eyes closed in a content smile, sitting on warm cream-white snow. Swirling Van Gogh style brushstroke sky in warm gold and cream orange, soft Ghibli watercolor tones, clean ink outlines, paper grain texture, minimalist composition, healing winter fairytale mood. No text, no watermark."}, "_meta": {"title": "Positive prompt"}},
+  "5": {"class_type": "CLIPTextEncode", "inputs": {"clip": ["2", 0], "text": "blurry, low quality, distorted, watermark, text, 3d render, photorealistic"}, "_meta": {"title": "Negative prompt"}},
+  "6": {"class_type": "EmptyFlux2LatentImage", "inputs": {"width": 1024, "height": 1024, "batch_size": 1}, "_meta": {"title": "Empty latent 1024x1024"}},
+  "7": {"class_type": "Flux2Scheduler", "inputs": {"steps": 20, "width": 1024, "height": 1024}, "_meta": {"title": "Flux2 sigmas 20 steps"}},
+  "8": {"class_type": "RandomNoise", "inputs": {"noise_seed": 20261206}, "_meta": {"title": "Seed"}},
+  "9": {"class_type": "KSamplerSelect", "inputs": {"sampler_name": "euler"}, "_meta": {"title": "Euler sampler"}},
+  "10": {"class_type": "CFGGuider", "inputs": {"model": ["1", 0], "positive": ["4", 0], "negative": ["5", 0], "cfg": 4.0}, "_meta": {"title": "CFG guider 4.0"}},
+  "11": {"class_type": "SamplerCustomAdvanced", "inputs": {"noise": ["8", 0], "guider": ["10", 0], "sampler": ["9", 0], "sigmas": ["7", 0], "latent_image": ["6", 0]}, "_meta": {"title": "Sample"}},
+  "12": {"class_type": "VAEDecode", "inputs": {"samples": ["11", 0], "vae": ["3", 0]}, "_meta": {"title": "Decode"}},
+  "13": {"class_type": "SaveImage", "inputs": {"images": ["12", 0], "filename_prefix": "moss_t2i_test"}, "_meta": {"title": "Save"}}
+}

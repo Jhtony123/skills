@@ -98,6 +98,7 @@ compatibility: 依赖 Desktop Agent 用户 MCP `comfy-mcp`（stdio）与 ComfyUI
 - 客户端只需 comfy-mcp 的 env 设 `COMFYUI_URL=http://<服务端局域网IP>:8188`，无需装 ComfyUI 本体/模型。
 - 远程模式下 `launch/stop/restart_comfyui`、`get_logs`、`install_node`、`download_model` 管的是**客户端本地**，管不到服务端；服务启停/装节点/看日志必须在服务端本机做。
 - API 无鉴权，仅限可信内网；单 GPU 多客户端提交会排队；IP 为 DHCP 分配，建议路由器做保留。
+- **MCP 连不上时的直连降级通道（2026-12-06 实证）**：`comfy run --host <IP> --port 8188 --wait` 直接提交远程出图 + HTTP GET `/object_info` 检索节点/模型 + `/view` 取图，全流程不依赖 MCP → **load `references/lan-direct-run.md`**（含 MOSS/H3/Qwen/Music3 服务端模型清单与已验证 MOSS 文生图模板 `references/workflows/moss_t2i_v1.json`）。
 
 ## 8. 与其他技能的分工
 
