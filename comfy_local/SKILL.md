@@ -1,6 +1,6 @@
 ---
 name: comfy_local
-description: 驱动本机 ComfyUI（<ComfyUI安装根目录>\ComfyUI，RTX 3090）—— 通过官方 comfy-mcp（mcp__comfy-mcp__*）与 comfy-cli 完成文生图/图生视频/工作流搭建、校验、批量变体、任务监控、节点与模型检索、服务启停与日志排查。当用户要在本地 ComfyUI 出图/出视频、跑或改 workflow JSON、查自定义节点/模型是否可用、批量出多组 seed、或排查 ComfyUI 报错时使用。官方技能原文在 references/ 下按需加载，勿全量读入。
+description: 驱动本机 ComfyUI（<ComfyUI安装根目录>\ComfyUI，RTX 3090）—— 通过官方 comfy-mcp（mcp__comfy-mcp__*）与 comfy-cli 完成文生图/图生视频/工作流搭建、校验、批量变体、任务监控、节点与模型检索、服务启停与日志排查；另含 Mie 启动器独立单元（headless CLI 启停/更新/日志，references/launcher/）。当用户要在本地 ComfyUI 出图/出视频、跑或改 workflow JSON、查自定义节点/模型是否可用、批量出多组 seed、排查 ComfyUI 报错、或操作/升级 Mie 启动器时使用。官方技能原文在 references/ 下按需加载，勿全量读入。
 compatibility: 依赖 Desktop Agent 用户 MCP `comfy-mcp`（stdio）与 ComfyUI 便携版 python_embeded 内的 comfy-cli；无外部 API Key，本地执行。
 ---
 
@@ -105,3 +105,15 @@ compatibility: 依赖 Desktop Agent 用户 MCP `comfy-mcp`（stdio）与 ComfyUI
 - 提示词撰写（MiniMax H3 / Qwen-Image-2.1 / 视频提示词流水线）→ 用 `minimax_h3`、`qwen-image21-prompt-enhancer`、`video-prompt-pipeline`、`video-replacement-voice`；本技能只负责**把工作流跑起来、把片子取回来**。
 - RunningHub 出片 → `runninghub`（那是另一条云端链路，别混）。
 - 需要 ComfyUI 主仓库改代码时，遵守其 `AGENTS.md`：改动最小化、`comfy/` 只放模型与推理基础设施、**核心禁止任何联网/遥测**、激进删死代码。
+
+## 9. Mie 启动器（独立单元）
+
+本机 ComfyUI 由 **Mie 整合包启动器**（PyQt5 GUI + headless CLI）管理，与 comfy-mcp/comfy-cli 是平行的另一条控制面。完整官方文档 → **load `references/launcher/AGENTS.md`**（agent 操作指南，54KB 按需分段）与 **`references/launcher/cli.md`**（CLI 契约，25KB），勿凭记忆复述。要点速记（2026-12-07 实测，launcher v1.1.2）：
+
+- **入口**：`<ComfyUI安装根目录>\ComfyUI启动器.exe`。无参数=GUI；带子命令=headless CLI（`start`/`stop`/`restart`/`status`/`info`/`logs`/`update comfyui`，均支持 `--json` 与稳定退出码 0/1/2/3/4）。exe 自动切到自身所在目录找配置，可从任意 CWD 以绝对路径调用。
+- **坑：`ComfyUI启动器-CLI.cmd` 在 pwsh/非 UTF-8 控制台下中文文件名乱码导致找不到 exe**；agent 场景直接调 `ComfyUI启动器.exe <cmd> --json`，行为完全等价。
+- **分工**：启动器 CLI 能停/重启**它自己起的** ComfyUI（补上了 comfy-cli `stop_comfyui` 只能停 comfy-cli 自起进程的缺口）；用户通过 GUI/启动器起的服务，优先用启动器 CLI 管理，不要用 comfy-cli 硬杀。默认跑 GUI 当前激活环境与端口，**不自行加 `--env` 或改 `launcher/config.json` 绕过 GUI**。
+- **配置**：`launcher\config.json`（端口、`--listen`、CORS、gh-proxy/aliyun/hf-mirror 镜像、多环境 `environments[]`）。改配置走 GUI；只读排查可 Read。
+- **更新分层**：启动器自身升级 = 从 GitHub Releases（MieMieeeee/ComfyUI-Mie-Package-Launcher）下 zip，只覆盖根目录 exe + CLI.cmd + 3 份文档，`config.json`/ComfyUI 本体/模型全不动（v1.0.15→v1.1.2 已验证）。ComfyUI 内核/前端/模板库/依赖更新 = 启动器 CLI `update comfyui` 或 GUI 批量更新，与启动器自身升级互不影响。
+- **日志**：`logs launcher|comfyui -n 100 --no-follow`（务必 `--no-follow`）；文件在 `launcher\launcher.log*`；GUI 闪退看 `launcher/crash.log`（v1.0.20+ 有兼容/安全模式自动降级）。
+- 文档随启动器版本走：升级启动器后把安装根目录新的 `AGENTS.md`/`cli.md` 同步覆盖到 `references/launcher/`。

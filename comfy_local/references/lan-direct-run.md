@@ -7,7 +7,7 @@
 
 - 症状：sidecar 启用 comfy-mcp 后同秒「Connection closed」；**完全相同的 command/env/cwd 手动 stdio 握手（原生/AgentScope/Proactor 三种路径）全部成功**。重启宿主无效 → 判定为宿主 spawn 路径问题（疑似 Job Object/anyio 层），不是配置问题。
 - 纪律：不在宿主内部硬撞；改走本文件的 comfy-cli 直连通道，出图不受影响。MCP 问题另行排查。
-- comfy-cli 位置（客户端）：`D:\DesktopAgent\mcp\user\comfy-mcp\.venv\Scripts\comfy.exe`（随 comfy-mcp pip 安装，1.29.0）。
+- comfy-cli 位置（客户端）：`<DesktopAgent安装目录>\mcp\user\comfy-mcp\.venv\Scripts\comfy.exe`（随 comfy-mcp pip 安装，1.29.0）。
 
 ## 1. 直连命令
 
