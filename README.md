@@ -6,7 +6,7 @@ Desktop Agent 私有技能同步仓库（Jhtony123）。
 
 | 技能 | 用途 |
 |---|---|
-| bill-organizer | 电商账单整理 CLI（11 平台账单归一 + 规则热修） |
+| ecom-bill-organizer | 电商账单整理 CLI v1.0.4（11 平台账单归一 + 规则热修 + 分发自检，原 bill-organizer 迭代版） |
 | blender | Blender MCP + 无头 CLI 双通道伞形技能（31 个子技能 + 16 域知识库） |
 | comfy_local | 驱动本机 ComfyUI（comfy-mcp + comfy-cli，出图/出视频/工作流/排障） |
 | douyin-open-cli | 抖音开放平台 CLI（授权/投稿/评论/作品分析/AI 分身） |
