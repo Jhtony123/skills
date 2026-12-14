@@ -15,7 +15,7 @@ import sys
 import bpy
 
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-OUT = argv[0] if argv else os.path.join(os.getcwd(), "whitemodel_v2")
+OUT = argv[0] if argv else r"D:\whitemodel_v2"
 os.makedirs(OUT, exist_ok=True)
 
 W, H, FPS = 480, 864, 24
@@ -442,7 +442,7 @@ if __name__ == "__main__":
     # ball_top 0.771H from top. d/f passed narrow-band measure (0.425/0.424H
     # vs original 0.422/0.425H) — keep untouched.
     giant_scene("wm2_c_baseball", 2.0, 0.77, 0.325, 0.93, None, pose_bat=True, kind="baseball")
-    giant_scene("wm2_d_bowling", 2.0, 0.79, 0.305, 1.02, "wipe", kind="bowling")
+    giant_scene("wm2_d_bowling", 2.0, 0.75, 0.305, 1.02, "wipe", kind="bowling")
     # golf: mask target 0.495H may include a top floater (vision reads ~0.44H);
     # split the difference -> aim ~0.46H: ratio 0.76->0.86. Sink reduced to
     # 0.05r globally to fix the "feet buried" note.
