@@ -15,7 +15,7 @@ import sys
 import bpy
 
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-OUT = argv[0] if argv else r"D:\whitemodel_v2"
+OUT = argv[0] if argv else os.path.join(os.getcwd(), "whitemodel_v2")
 os.makedirs(OUT, exist_ok=True)
 
 W, H, FPS = 480, 864, 24
