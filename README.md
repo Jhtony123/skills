@@ -13,6 +13,7 @@ Desktop Agent 私有技能同步仓库（Jhtony123）。
 | explainer-video-studio | 讲解视频制作伞形技能（调研→写稿→分镜→动效→渲染 QA） |
 | healing-video-studio | 治愈系短视频创作（水彩绘本插图 + 图生视频微动态 + 配乐金句） |
 | image_edit | 多图图像编辑提示词 + 姿势/换装落地（印象画布） |
+| minimax_h3 | MiniMax H3 提示词（T2VA/I2VA/FL2VA/L2VA/Ref2VA）+ 场景模板库 + 短剧工作流 + 爆款复刻白模闭环 playbook（量化解析→Blender白模标定→r2v，含测量脚本） |
 | lyric_mv_threejs | three.js 歌词动画 MV（词级对齐 + 逐帧导出 mp4） |
 | recon-workbench | 电商财务月度对账工作台 |
 | video-prompt-pipeline | 多段连续视频提示词流水线（剧本/分镜/图像资产/视频提示词） |
