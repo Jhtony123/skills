@@ -11,6 +11,7 @@ compatibility: 依赖 Desktop Agent 用户 MCP `comfy-mcp`（stdio）与 ComfyUI
 | 项 | 值 |
 |---|---|
 | ComfyUI 安装 | `<ComfyUI安装根目录>\ComfyUI`（便携版，含 `custom_nodes`、`models`） |
+| ComfyUI 内核版本 | **0.49.0**（git HEAD `81ede5430`，2026-12-14；2026-12-16 核验其 `AGENTS.md` 与官方 master 逐字节一致） |
 | Python | `<ComfyUI安装根目录>\python_embeded\python.exe`（3.13） |
 | comfy-cli | 同环境 `Scripts\comfy.exe`，1.23.0（envelope/1） |
 | MCP server | 用户 MCP `comfy-mcp`（Comfy-Org/comfy-mcp，stdio），工具前缀 `mcp__comfy-mcp__` |
@@ -104,7 +105,15 @@ compatibility: 依赖 Desktop Agent 用户 MCP `comfy-mcp`（stdio）与 ComfyUI
 
 - 提示词撰写（MiniMax H3 / Qwen-Image-2.1 / 视频提示词流水线）→ 用 `minimax_h3`、`qwen-image21-prompt-enhancer`、`video-prompt-pipeline`、`video-replacement-voice`；本技能只负责**把工作流跑起来、把片子取回来**。
 - RunningHub 出片 → `runninghub`（那是另一条云端链路，别混）。
-- 需要 ComfyUI 主仓库改代码时，遵守其 `AGENTS.md`：改动最小化、`comfy/` 只放模型与推理基础设施、**核心禁止任何联网/遥测**、激进删死代码。
+- 需要 ComfyUI 主仓库改代码时，遵守其 `AGENTS.md`（以安装目录 `ComfyUI/AGENTS.md` 为准，升级内核后随版本更新；0.49.0 已核验与官方 master 一致）。核心纪律速记：
+  - 改动最小化、少加依赖、激进删死代码；代码须像本仓手写风格，泛 AI 味（多余 helper 层/防御分支/套话注释）会被拒。
+  - `comfy/` 只放模型与推理基础设施；UI/API/队列/持久化等产品逻辑放外层，跨层只传最窄数据。
+  - **核心禁止任何联网/遥测**：opt-in/匿名/用户触发等标签一律不算豁免；模型下载仅限用户显式发起且无后台网络活动。
+  - 新增节点用 **V3 schema**，重复输入用 `io.Autogrow`；combo/DynamicCombo 值涉及文件路径必须在 load/save 边界再校验（不可信输入）；节点不得直接 patch 模型内部，走 model patcher。
+  - **模型实现必须优先用现成优化算子**（Comfy Kitchen / `comfy.quant_ops` / 共享 kernel），attention 用 `AttentionTensorContainer` + `self.comfy_attention = ComfyAttention()` 传 `preferred_attention`；后端选择结果视为不透明，禁探测函数身份/名字分支。
+  - 禁加 `torch.no_grad`/`inference_mode` 包装与 freeze/unfreeze 开关；state-dict 加载的参数用 `torch.empty` 占位；禁 einops、禁跨执行持久大缓存（临时缓存按 Wan VAE `feat_map` 模式随调用传递）。
+  - **用户输入宽容**：能跑就照传，不为「质量差」加校验拒绝；仅在会导致底层操作失败时做最小调整（安全边界除外）。
+  - dtype/device/VRAM 是正确性问题：模型代码不做内存管理与多余 cast/搬运，策略归 model-management 层。
 
 ## 9. Mie 启动器（独立单元）
 
