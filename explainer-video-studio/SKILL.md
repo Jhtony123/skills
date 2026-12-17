@@ -1,6 +1,6 @@
 ---
 name: explainer-video-studio
-description: 整合视频制作技能包（伞形单入口）：需求对齐+题材深度调研（research-brief）+ 口播视频四路线选型门（图像+代码/纯代码/实拍剪辑/生成视频+代码）+ TTS 无拖音纪律（tts-voice）+ Vox 导演方法论 + 写稿方法论（lead-media-script）+ humanizer-zh 文案润色 + 迪士尼十二原则 + OpenMotion 动效运行时（492 工具/141 模板/MCP）+ Remotion 官方工程规范（vendor 镜像）+ GPU 加速渲染选型（gpu-render）+ 独立审片打分（review-scoring），覆盖对齐调研→路线确认→写稿→分镜→动效→渲染 QA 全流程。触发词：口播视频、讲解视频、explainer、Vox 风格、motion graphics、open-motion、OpenMotion、动效、Remotion、视频质量升级、口播文案、写口播稿、逐字稿、文案去AI感、humanizer、审片打分、选题调研、需求对齐、事实清单、爆款拆解、爆款对标、B站高播放分析、TTS拖音、GPU渲染、视频路线、发布抖音、抖音投稿、成片发布、douyin-open-cli。
+description: 整合视频制作技能包（伞形单入口）：需求对齐+题材深度调研（research-brief）+ 口播视频四路线选型门（图像+代码/纯代码/实拍剪辑/生成视频+代码）+ TTS 无拖音纪律（tts-voice）+ Vox 导演方法论 + 写稿方法论（lead-media-script）+ humanizer-zh 文案润色 + 迪士尼十二原则 + OpenMotion 动效运行时（492 工具/141 模板/MCP）+ Remotion 官方工程规范（vendor 镜像）+ GPU 加速渲染选型（gpu-render）+ 独立审片打分（review-scoring），覆盖对齐调研→路线确认→写稿→分镜→动效→渲染 QA 全流程。触发词：口播视频、讲解视频、explainer、Vox 风格、motion graphics、open-motion、OpenMotion、动效、Remotion、视频质量升级、口播文案、写口播稿、逐字稿、文案去AI感、humanizer、审片打分、选题调研、需求对齐、事实清单、爆款拆解、爆款对标、B站高播放分析、TTS拖音、GPU渲染、视频路线、发布抖音、抖音投稿、成片发布、douyin-open-cli。治愈系插画微动画/白日梦画师风格短视频 → 独立技能 healing-video-studio。
 ---
 
 # 整合视频制作技能包（伞形单入口）
