@@ -52,6 +52,7 @@ description: 整合视频制作技能包（伞形单入口）：需求对齐+题
 | 长视频全管线避坑（TTS 对齐/分段渲染） | `playbook/remotion-civ-documentary.md` |
 | Remotion 工程侧避坑速查（含抽帧质检参数） | `playbook/remotion-longvideo-pitfalls.md` |
 | 合并报表片全管线实证（四路线 B/四大风/换声时钟缩放/QSV 探活） | `playbook/merge-report-explainer-production.md` |
+| 截图+动效宣传片纯 PIL 管线（免 Remotion；账单技能片 v1–v6 实证，含抖音合规/音画对齐） | `playbook/screenshot-promo-pil-pipeline.md` |
 | **成片发布到抖音/投稿（官方 CLI 桥接，方案确认硬门）** | `references/douyin-publish-bridge.md`（参数 SSOT：`skills/user/douyin-open-cli` 官方 Skill） |
 
 ## 关键约定（详情在对应文档，此处只留裁决）
